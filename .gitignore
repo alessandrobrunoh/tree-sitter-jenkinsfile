@@ -3,3 +3,8 @@ build/
 *.log
 .DS_Store
 tree-sitter
+target/
+*.dylib
+*.so
+*.dll
+Cargo.lock
