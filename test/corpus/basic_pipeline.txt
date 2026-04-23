@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'IMAGE_TAG_SRV', defaultValue: 'latest', description: 'Tag')
+    }
+
+    environment {
+        IMAGE_NAME_GUI = 'nexus.brainydevs.it/curricula-gui'
+        IMAGE_TAG_SRV = "${params.IMAGE_TAG_SRV}"
+    }
+
+    stages {
+        stage('Prepare Files') {
+            steps {
+                withCredentials([
+                    usernamePassword(credentialsId: 'creds', usernameVariable: 'DB_USER', passwordVariable: 'DB_PASS')
+                ]) {
+                    sh """
+                        envsubst < template.env > env.file
+                    """
+                }
+            }
+        }
+    }
+}
